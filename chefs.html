@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Chefs — Eldercare ChefHub</title>
+<meta name="description" content="Browse every background-vetted, institute-certified diet cook on Eldercare ChefHub. Filter by Karachi area, medical diet, specialist tier and budget.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="chefs-hero"><div class="wrap">
+    <span class="eyebrow">Our chefs</span>
+    <h1 data-i18n="chefsPage.title">Vetted clinical diet cooks across Karachi</h1>
+    <p class="lead">Every cook here has cleared NADRA CNIC, police, institute-credential and hygiene checks. Filter by your area and care need, compare rates, then book with escrow protection.</p>
+    <div class="chef-stats" id="chefStats"></div>
+  </div></section>
+
+  <div class="chefs-toolbar"><div class="wrap">
+    <form class="tb" id="tb" onsubmit="return false" aria-label="Filter chefs">
+      <div class="fld tb-search"><label for="tQ">Search</label><input id="tQ" type="search" placeholder="Name, area or institute"></div>
+      <div class="fld"><label for="tArea">Area</label><select id="tArea"></select></div>
+      <div class="fld"><label for="tDiet">Medical diet</label><select id="tDiet"></select></div>
+      <div class="fld"><label for="tTier">Tier</label><select id="tTier"></select></div>
+      <div class="fld"><label for="tBudget">Budget</label><select id="tBudget"></select></div>
+      <div class="fld"><label for="tDur">Show rate</label><select id="tDur"></select></div>
+      <div class="fld"><label for="tSort">Sort by</label><select id="tSort">
+        <option value="top">Top rated</option><option value="exp">Most experienced</option>
+        <option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+        <option value="reviews">Most reviewed</option></select></div>
+    </form>
+  </div></div>
+
+  <section style="padding-top:30px"><div class="wrap">
+    <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="Specialist tier"></div>
+    <div class="results-bar"><span class="results-meta" id="count"></span><button class="chip" id="reset" style="cursor:pointer">Reset filters</button></div>
+    <div class="chef-grid" id="allChefs"></div>
+    <div class="cta-band">
+      <div><h3>Not sure which cook fits?</h3><p>Tell us the diet chart and area on WhatsApp and our care team will hand-match a vetted cook within 24 hours.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-light" href="book.html" onclick="track('cta_book',{src:'chefs_band'})">Start booking →</a>
+        <a class="btn" id="bandWa" style="background:#1f9d55;color:#fff" target="_blank" rel="noopener" onclick="track('wa_click',{src:'chefs_band'})">WhatsApp for Care</a></div>
+    </div>
+  </div></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/chefs.js"></script>
+</body>
+</html>

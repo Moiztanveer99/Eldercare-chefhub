@@ -1,10 +1,21 @@
 /* ============================================================
    Eldercare ChefHub — shared UI (header, footer, language,
-   subscription gate, click tracking). Loaded on every page.
+   chef cards & profiles, click tracking). Loaded on every page.
    ============================================================ */
 
+/* Brand mark: chef's toque with a care heart on the band, in a rounded badge */
+function logoSVG(bg = "#1d4431", hat = "#fffcf6", heart = "#c9933a") {
+  return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="46" height="46" rx="14" fill="${bg}"/>
+    <path d="M13.5 24.5a6.5 6.5 0 0 1 4.2-11.4 7.6 7.6 0 0 1 12.6 0 6.5 6.5 0 0 1 4.2 11.4V34a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="${hat}"/>
+    <path d="M15.5 29.5h17" stroke="${bg}" stroke-width="1.6" stroke-linecap="round" opacity=".18"/>
+    <path d="M24 33.2s-4.6-2.7-4.6-5.8a2.5 2.5 0 0 1 4.6-1.4 2.5 2.5 0 0 1 4.6 1.4c0 3.1-4.6 5.8-4.6 5.8z" fill="${heart}"/>
+    <circle cx="37.5" cy="10.5" r="2.2" fill="${heart}"/>
+  </svg>`;
+}
+
 const ICON = {
-  logo: `<svg viewBox="0 0 48 48" fill="none"><path d="M6 22 24 7l18 15" stroke="#1d4431" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19v18a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V19" stroke="#1d4431" stroke-width="3.4" stroke-linecap="round"/><path d="M24 36s-8-4.6-8-10a4.3 4.3 0 0 1 8-2.2A4.3 4.3 0 0 1 32 26c0 5.4-8 10-8 10Z" fill="#b9802a"/><path d="M18 14.5c0-3 2.6-5 6-5s6 2 6 5" stroke="#b9802a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  logo: logoSVG(),
   hat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h12v3H6z"/><path d="M6 17V13a4 4 0 1 1 2.4-7.2A4 4 0 0 1 15.6 5.8 4 4 0 1 1 18 13v4"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>`,
   cloche: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10.5 6h3"/></svg>`,
@@ -34,14 +45,8 @@ const store = {
   set(k, v) { try { localStorage.setItem("ecch_" + k, JSON.stringify(v)); } catch (e) {} }
 };
 const state = {
-  lang: store.get("lang", "en"),
-  sub: store.get("sub", null) // { plan, zone, expires }
+  lang: store.get("lang", "en")
 };
-function isSubscribed(zone) {
-  const s = state.sub;
-  if (!s || Date.now() > s.expires) return false;
-  return !zone || s.zone === zone || s.zone === "all";
-}
 
 /* ---------- Helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -75,25 +80,23 @@ function toast(msg) {
 
 /* ---------- Header / footer ---------- */
 function renderHeader(active) {
-  const base = location.pathname.includes("book") ? "index.html" : "";
   const links = [
-    ["chefs", "Our Chefs", "#chefs"], ["how", "How It Works", "#how"],
-    ["vetting", "Vetting", "#vetting"], ["forchefs", "For Chefs", "#for-chefs"]
+    ["chefs", "Our Chefs", "chefs.html"], ["how", "How It Works", "index.html#how"],
+    ["vetting", "Vetting", "index.html#vetting"], ["forchefs", "For Chefs", "index.html#for-chefs"]
   ];
   $("#site-header").innerHTML = `
   <header class="site-header"><div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Eldercare ChefHub home">${ICON.logo}
-      <div class="brand-name">Eldercare<span>ChefHub</span></div></a>
+      <div class="brand-name">Eldercare<span>ChefHub</span><small>Clinical home chefs</small></div></a>
     <nav class="nav-links" id="navLinks">
-      ${links.map(([k, t, h]) => `<a href="${base}${h}" data-i18n="nav.${k}" class="${active === k ? "active" : ""}">${t}</a>`).join("")}
+      ${links.map(([k, t, h]) => `<a href="${h}" data-i18n="nav.${k}" class="${active === k ? "active" : ""}">${t}</a>`).join("")}
     </nav>
     <div class="nav-actions">
       <div class="lang-toggle" role="group" aria-label="Language">
         <button data-lang="en" class="${state.lang === "en" ? "on" : ""}">EN</button>
         <button data-lang="ur" class="${state.lang === "ur" ? "on" : ""}">اردو</button>
       </div>
-      <span class="sub-pill">${ICON.shield.replace("<svg", '<svg width="15" height="15"')} <span id="subPillTxt">Subscribed</span></span>
-      <button class="btn btn-primary btn-sm nav-sub-btn" data-i18n="nav.subscribe" onclick="openSubscribe()">Subscribe / Sign In</button>
+      <a class="btn btn-primary btn-sm nav-sub-btn" href="book.html" data-i18n="nav.book" onclick="track('cta_book',{src:'nav'})">Book a Chef</a>
     </div>
     <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">${ICON.menu}</button>
   </div></header>`;
@@ -105,12 +108,12 @@ function renderFooter() {
   <footer><div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" style="margin-bottom:14px">${ICON.logo.replace(/#1d4431/g, "#fff")}<div class="brand-name">Eldercare<span>ChefHub</span></div></a>
+        <a class="brand" href="index.html" style="margin-bottom:14px">${logoSVG("#fffcf6", "#1d4431", "#c9933a")}<div class="brand-name">Eldercare<span>ChefHub</span></div></a>
         <p data-i18n="footer.tag" style="margin:0 0 16px">Clinical diets. Your own kitchen. Complete trust.</p>
         <a href="${waLink("Hi Eldercare ChefHub, I need a diet cook for my family.")}" target="_blank" rel="noopener" onclick="track('wa_click',{src:'footer'})" class="btn btn-sm" style="background:#1f9d55;color:#fff;display:inline-flex">${ICON.wa.replace("<svg", '<svg width="18" height="18"')} WhatsApp Support</a>
       </div>
       <div><h4>Platform</h4>
-        <a href="index.html#chefs">Our Chefs</a><a href="book.html">Book a Chef</a><a href="index.html#how">How It Works</a><a href="index.html#vetting">Vetting &amp; Safety</a><a href="index.html#dietitians">Dietitian Support</a></div>
+        <a href="chefs.html">Our Chefs</a><a href="book.html">Book a Chef</a><a href="index.html#how">How It Works</a><a href="index.html#vetting">Vetting &amp; Safety</a><a href="index.html#dietitians">Dietitian Support</a></div>
       <div><h4>For Partners</h4>
         <a href="index.html#for-chefs">Apply as a Chef</a><a href="index.html#for-chefs">Top 10 Weekly Auction</a><a href="mailto:partners@${CONFIG.domain}?subject=Partner%20ad%20slot">Advertise (Institutes &amp; Dietitians)</a>
         <h4 style="margin-top:20px">Legal</h4>
@@ -149,60 +152,6 @@ function alertModal(title, body) {
   modal(`<div class="modal-head"><h2>${title}</h2></div><div class="modal-body"><p>${body}</p><button class="btn btn-primary" onclick="closeModal()">Got it</button></div>`);
 }
 
-/* ---------- B2C subscription gate ---------- */
-function openSubscribe(zone, onDone) {
-  track("subscribe_open", { zone });
-  let plan = "month", pay = "jazzcash";
-  const z = zone || (state.sub && state.sub.zone) || "dha";
-  const count = CHEFS.filter(c => c.area === z).length;
-  const m = modal(`
-    <div class="modal-head">
-      <span class="eyebrow">B2C Access Subscription</span>
-      <h2 style="margin-top:6px">Unlock ${count} vetted chefs in your zone</h2>
-      <p>See full names, credentials, verified reviews and direct booking for every vetted chef near you.</p>
-    </div>
-    <div class="modal-body">
-      <div class="fld" style="max-width:320px"><label>Your Karachi zone</label>
-        <select id="subZone">${AREAS.map(a => `<option value="${a.id}" ${a.id === z ? "selected" : ""}>${a.en} — ${CHEFS.filter(c => c.area === a.id).length} chefs</option>`).join("")}</select></div>
-      <div class="plans">${CONFIG.plans.map(p => `
-        <button class="plan ${p.id === plan ? "sel" : ""}" data-plan="${p.id}">${p.popular ? '<span class="pop">Most popular</span>' : ""}
-          <b>${p.name}</b><div class="amt">${pkr(p.price)}</div><small>${p.days} days of access</small></button>`).join("")}</div>
-      <ul class="perks">
-        <li>Full profiles of 7–10 vetted chefs</li><li>Verified CNIC, police &amp; institute badges</li>
-        <li>Verified client reviews &amp; ratings</li><li>Escrow-protected booking</li>
-        <li>Free chef replacement if a match fails</li><li>Dietitian referral discount</li>
-      </ul>
-      <div class="qlabel" style="font-weight:800;font-size:14px">Payment method</div>
-      <div class="pay-methods">${["JazzCash", "Easypaisa", "Debit / Credit Card", "Bank Transfer"].map((n, i) =>
-        `<div class="pay ${i === 0 ? "sel" : ""}" data-pay="${n.toLowerCase().split(" ")[0]}">${n}</div>`).join("")}</div>
-      <button class="btn btn-primary btn-block" id="subGo">Activate access — <span id="subAmt">${pkr(3500)}</span></button>
-      <div class="demo-note">Demo mode: no real payment is taken. Activating unlocks profiles in this browser so the full flow can be shown.</div>
-    </div>`);
-  $$(".plan", m).forEach(b => b.onclick = () => {
-    plan = b.dataset.plan; $$(".plan", m).forEach(x => x.classList.toggle("sel", x === b));
-    $("#subAmt", m).textContent = pkr(CONFIG.plans.find(p => p.id === plan).price);
-  });
-  $$(".pay", m).forEach(b => b.onclick = () => { pay = b.dataset.pay; $$(".pay", m).forEach(x => x.classList.toggle("sel", x === b)); });
-  $("#subGo", m).onclick = () => {
-    const btn = $("#subGo", m); btn.disabled = true; btn.textContent = "Processing…";
-    setTimeout(() => {
-      const p = CONFIG.plans.find(x => x.id === plan);
-      state.sub = { plan, zone: $("#subZone", m).value, expires: Date.now() + p.days * 864e5 };
-      store.set("sub", state.sub);
-      track("subscribe_activate", { plan, zone: state.sub.zone, pay });
-      closeModal(); refreshSubUI();
-      toast(`Access active — ${areaName(state.sub.zone)} chefs unlocked`);
-      if (onDone) onDone();
-      document.dispatchEvent(new Event("subchange"));
-    }, 900);
-  };
-}
-function refreshSubUI() {
-  document.body.classList.toggle("subscribed", isSubscribed());
-  const p = $("#subPillTxt");
-  if (p && state.sub) p.textContent = areaName(state.sub.zone) + " unlocked";
-}
-
 /* ---------- Language ---------- */
 function setLang(lang) {
   state.lang = lang; store.set("lang", lang);
@@ -231,9 +180,75 @@ document.addEventListener("click", e => {
   if (a) { const q = new URLSearchParams(a.getAttribute("href").split("?")[1]); store.set("pending", { chef: q.get("chef"), dur: q.get("dur"), at: Date.now() }); }
 }, true);
 
+function chefCard(c, dur = "hourly") {
+  const ur = state.lang === "ur";
+  return `
+  <article class="chef-card">
+    <div class="chef-top">${avatarHTML(c)}
+      <div><h3>${c.name}</h3><div class="meta">${areaName(c.area)}${c.sub ? " · " + c.sub : ""} · ${c.years} yrs</div></div></div>
+    <div class="chef-body">
+      <div class="tag-row"><span class="tier-tag">${tierName(c.tier)}</span>${c.top10 ? `<span class="rank-tag">★ Top 10</span>` : ""}</div>
+      <div class="diet-tags">${c.diets.map(d => `<span>${dietName(d)}</span>`).join("")}</div>
+      ${badgesHTML(c)}
+      <div class="stats"><span>★ <b>${c.rating.toFixed(1)}</b></span><span>${c.reviews} ${ur ? "ریویوز" : "verified reviews"}</span></div>
+      <div class="unlocked-info"><div><span>Certified by</span><b>${c.institute.split(" —")[0]}</b></div><div><span>Languages</span><b>${c.languages.join(", ")}</b></div></div>
+    </div>
+    <div class="chef-foot">
+      <div class="price"><small>${ur ? "شروع" : "from"}</small><b>${pkr(priceFor(c.hourly, dur))}</b><small>/ ${durUnit(dur)}</small></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="chefProfile('${c.id}','${dur}')">${ur ? "پروفائل" : "Profile"}</button><a class="btn btn-primary btn-sm" href="book.html?chef=${c.id}&dur=${dur}" onclick="track('cta_book',{src:'card',chef:'${c.id}'})">${ur ? "بُک کریں" : "Book"}</a></div>
+    </div>
+  </article>`;
+}
+
+function chefProfile(id, dur = "hourly") {
+  const c = CHEFS.find(x => x.id === id);
+  if (!c) return;
+  const k = parseInt(id.slice(1)) % 2;
+  modal(`
+    <div class="modal-head" style="display:flex;gap:18px;align-items:center">${avatarHTML(c)}
+      <div><span class="eyebrow">${tierName(c.tier)}${c.top10 ? " · ★ Top 10 this week" : ""}</span><h2 style="margin-top:4px">${c.name}</h2>
+      <p style="margin:2px 0 0">${areaName(c.area)}${c.sub ? " · " + c.sub : ""} · ${c.years} years · ★ ${c.rating.toFixed(1)} (${c.reviews})</p></div></div>
+    <div class="modal-body">
+      <p>${c.bio}</p>
+      <div class="diet-tags">${c.diets.map(d => `<span>${dietName(d)}</span>`).join("")}</div>
+      <div class="unlocked-info" style="margin-bottom:16px">
+        <div><span>Certified by</span><b>${c.institute}</b></div>
+        <div><span>Languages</span><b>${c.languages.join(", ")}</b></div>
+        <div><span>Verification</span><b>${c.badges.map(b => BADGE_INFO[b].en.split(" ")[0]).join(" · ")}</b></div></div>
+      <div class="rate-grid">${["hourly", "daily", "weekly", "monthly"].map(d =>
+        `<div><small>${DURATIONS.find(x => x.id === d).en}</small><b>${pkr(priceFor(c.hourly, d))}</b></div>`).join("")}</div>
+      <h3 style="font-size:19px;margin:18px 0 8px">Verified client reviews</h3>
+      ${REVIEW_SNIPPETS.slice(k, k + 3).map(r => `<blockquote class="review">"${r.t}"<br><small>★★★★★ · ${r.w}</small></blockquote>`).join("")}
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="book.html?chef=${c.id}&dur=${dur}" onclick="track('cta_book',{src:'profile',chef:'${c.id}'})">Book with escrow →</a>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink("Hi, I'd like to book " + c.name + " (" + c.id + ") from Eldercare ChefHub.")}" onclick="track('wa_click',{src:'profile'})">Ask on WhatsApp</a></div>
+      <div class="demo-note">Sample profile for the MVP demo. Real chef details appear after verification.</div>
+    </div>`);
+  track("chef_profile", { id });
+}
+
+/* Horizontal scroller controls: buttons + arrow keys */
+function wireScroller(track_, prev, next) {
+  const step = () => Math.max(track_.clientWidth * 0.85, 280) * (document.documentElement.lang === "ur" ? -1 : 1);
+  prev.onclick = () => track_.scrollBy({ left: -step(), behavior: "smooth" });
+  next.onclick = () => track_.scrollBy({ left: step(), behavior: "smooth" });
+  track_.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+  });
+  const sync = () => {
+    const max = track_.scrollWidth - track_.clientWidth - 2, x = Math.abs(track_.scrollLeft);
+    prev.disabled = x <= 2; next.disabled = x >= max;
+  };
+  track_.addEventListener("scroll", sync, { passive: true });
+  new ResizeObserver(sync).observe(track_);
+  sync();
+  return sync;
+}
+
 /* ---------- Boot ---------- */
 function bootCommon(active) {
-  renderHeader(active); renderFooter(); refreshSubUI();
+  renderHeader(active); renderFooter();
   if (state.lang !== "en") setLang(state.lang); else document.documentElement.lang = "en";
   if (location.search.includes("stats")) {
     alertModal("Local click-through stats", `<pre style="white-space:pre-wrap">${JSON.stringify(store.get("clicks", {}), null, 2)}</pre>`);

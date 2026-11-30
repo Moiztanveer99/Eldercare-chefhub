@@ -57,7 +57,7 @@ function renderSummary() {
     ["Area", B.area ? areaName(B.area) + (B.block ? ", " + B.block : "") : "—"],
     ["Plan", B.step > 1 ? `${DURATIONS.find(d => d.id === B.dur).en} × ${B.qty} ${QTY[B.dur].unit}` : "—"],
     ["Start", B.start ? new Date(B.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"],
-    ["Chef", t ? (isSubscribed(t.c.area) ? t.c.name : "Selected") : "—"]
+    ["Chef", t ? t.c.name : "—"]
   ];
   let html = rows.map(([k, v]) => `<div class="sum-row"><span>${k}</span><span>${v}</span></div>`).join("");
   if (t) html += `<div class="sum-row"><span>Chef service fee</span><span>${pkr(t.service)}</span></div>
@@ -140,33 +140,27 @@ function step2() {
   };
 }
 
-/* ---------- Step 3: Chef selection & subscription gate ---------- */
+/* ---------- Step 3: Chef selection ---------- */
 function step3() {
   const list = matched();
-  const open = isSubscribed(B.area);
   $("#panel").innerHTML = `
     <h2>Choose your chef</h2><p class="lead">${list.length} vetted chefs in ${areaName(B.area)} match your care need.</p>
-    ${open ? "" : `<div class="gate-inline"><div><h4>Unlock all ${list.length} profiles in ${areaName(B.area)}</h4>
-      <p>Full names, phone numbers, credentials and verified reviews. From ${pkr(CONFIG.plans[0].price)}.</p></div>
-      <button class="btn btn-brass" onclick="openSubscribe('${B.area}', () => step3())">Activate Access Subscription</button></div>`}
     <div class="pick-list">${list.map(c => {
-      const nm = open ? c.name : c.name.split(" ")[0] + " " + c.name.split(" ")[1][0] + ".";
+      const nm = c.name;
       const hits = B.diets.filter(d => c.diets.includes(d));
       return `<div class="pick ${B.chef === c.id ? "sel" : ""}" data-id="${c.id}" tabindex="0">
         ${avatarHTML(c)}
         <div><h4>${nm} ${c.top10 ? '<span class="tier-tag" style="background:var(--brass-soft);color:#7a5214">★ Top 10</span>' : ""}</h4>
-          <div class="meta">${tierName(c.tier)} · ${c.years} yrs · ★ ${c.rating.toFixed(1)} (${c.reviews})${open ? " · " + c.phone : ""}</div>
+          <div class="meta">${tierName(c.tier)} · ${c.years} yrs · ★ ${c.rating.toFixed(1)} (${c.reviews})</div>
           <div class="diet-tags" style="margin:6px 0 0">${c.diets.map(d => `<span style="${hits.includes(d) ? "border-color:var(--green);color:var(--green);font-weight:700" : ""}">${dietName(d)}</span>`).join("")}</div></div>
         <div class="price" style="text-align:right"><b>${pkr(priceFor(c.hourly, B.dur))}</b><small>/ ${durUnit(B.dur)}</small>
-          ${open ? `<a style="font-size:12.5px;color:var(--brass);font-weight:700;cursor:pointer" onclick="event.stopPropagation();miniProfile('${c.id}')">Reviews</a>` : `<small>${ICON.lock.replace("<svg", '<svg width="13" height="13"')} locked</small>`}</div>
+          <a style="font-size:12.5px;color:var(--brass);font-weight:700;cursor:pointer" onclick="event.stopPropagation();miniProfile('${c.id}')">Reviews</a></div>
       </div>`; }).join("")}</div>
     ${navHTML(2, 4, "Continue to escrow checkout →")}`;
   $$(".pick").forEach(p => p.onclick = () => {
-    if (!isSubscribed(B.area)) { openSubscribe(B.area, () => { B.chef = p.dataset.id; step3(); renderSummary(); }); return; }
     B.chef = p.dataset.id; $$(".pick").forEach(x => x.classList.toggle("sel", x === p)); renderSummary();
   });
   $("#next").onclick = () => {
-    if (!isSubscribed(B.area)) return err("Activate the Access Subscription to unlock and select a chef.");
     if (!B.chef) return err("Please select a chef.");
     go(4);
   };
@@ -253,6 +247,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (c) { B.chef = c.id; B.area = c.area; B.block = c.sub; B.tier = c.tier; B.diets = [c.diets[0]]; }
   if (B.dur === "hourly") B.qty = 3;
   $("#bookWa").href = waLink("Hi, I need help booking a diet cook on Eldercare ChefHub.");
-  document.addEventListener("subchange", () => { if (B.step === 3) step3(); renderSummary(); });
   go(1);
 });

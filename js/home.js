@@ -42,35 +42,7 @@ function matchChefs() {
     c.hourly >= b.min && c.hourly <= b.max);
 }
 
-function chefCard(c, i) {
-  const open = isSubscribed(c.area);
-  const ur = state.lang === "ur";
-  const name = open ? c.name : c.name.split(" ")[0] + " " + c.name.split(" ")[1][0] + ".";
-  const price = priceFor(c.hourly, F.dur);
-  return `
-  <article class="chef-card">
-    ${c.top10 ? `<span class="rank">★ Top 10</span>` : ""}
-    <div class="chef-top">${avatarHTML(c)}
-      <div><h3>${name}</h3><div class="meta">${areaName(c.area)}${c.sub ? " · " + c.sub : ""} · ${c.years} yrs</div></div></div>
-    <div class="chef-body">
-      <span class="tier-tag">${tierName(c.tier)}</span>
-      <div class="diet-tags">${c.diets.map(d => `<span>${dietName(d)}</span>`).join("")}</div>
-      ${badgesHTML(c)}
-      <div class="stats"><span>★ <b>${c.rating.toFixed(1)}</b></span><span>${c.reviews} ${ur ? "ریویوز" : "verified reviews"}</span></div>
-      ${open
-        ? `<div class="unlocked-info"><div><span>Phone</span><b>${c.phone}</b></div><div><span>Certified by</span><b>${c.institute.split(" —")[0]}</b></div><div><span>Languages</span><b>${c.languages.join(", ")}</b></div></div>`
-        : `<div class="hidden-info">${ICON.lock.replace("<svg", '<svg width="16" height="16"')} Full name, contact &amp; reviews locked</div>`}
-    </div>
-    <div class="chef-foot">
-      <div class="price"><small>${ur ? "شروع" : "from"}</small><b>${pkr(price)}</b><small>/ ${durUnit(F.dur)}</small></div>
-      ${open
-        ? `<div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="chefProfile('${c.id}')">${ur ? "پروفائل" : "Profile"}</button><a class="btn btn-primary btn-sm" href="book.html?chef=${c.id}&dur=${F.dur}" onclick="track('cta_book',{src:'card',chef:'${c.id}'})">${ur ? "بُک کریں" : "Book"}</a></div>`
-        : `<button class="btn btn-primary btn-sm" onclick="openSubscribe('${c.area}')">${ICON.lock.replace("<svg", '<svg width="15" height="15"')} ${ur ? "اَن لاک" : "Unlock"}</button>`}
-    </div>
-  </article>`;
-}
-
-function renderChefs() {
+let renderChefs = function () {
   const filtered = F.area || F.diet || F.tier || F.budget !== "any";
   let list = filtered ? matchChefs() : CHEFS.filter(c => c.top10);
   list.sort((a, b) => (b.top10 - a.top10) || (b.rating - a.rating));
@@ -80,15 +52,17 @@ function renderChefs() {
     title.removeAttribute("data-i18n"); delete title.dataset.en;
     title.textContent = F.area ? `${list.length} vetted chefs in ${areaName(F.area)}` : `${list.length} vetted chefs across Karachi`;
     $("#chefsEyebrow").textContent = "Matched to your filters";
-    $("#chefsLead").textContent = F.area
-      ? "Your zone subscription unlocks every chef below, with full names, phone numbers, credentials and verified reviews."
-      : "Pick your Karachi zone to see the 7–10 chefs a subscription would unlock.";
-    if (!F.area && list.length > 12) list = list.slice(0, 12);
+    $("#chefsLead").textContent = "Swipe through every match. Open a profile for rates and reviews, or book straight away with escrow protection.";
+    if (list.length > 16) list = list.slice(0, 16);
   } else {
     title.setAttribute("data-i18n", "chefs.title"); title.dataset.en = "This Week's Top 10 Verified Chefs";
     title.textContent = ur ? I18N.ur["chefs.title"] : "This Week's Top 10 Verified Chefs";
     $("#chefsEyebrow").textContent = "Featured this week";
+    $("#chefsLead").textContent = "The highest-rated verified cooks this week. Swipe to browse, open a profile, or book with escrow protection.";
   }
+  const total = filtered ? matchChefs().length : CHEFS.length;
+  $("#viewAll").textContent = filtered ? `See all ${total} matches →` : `Browse all ${total} chefs →`;
+  $("#chefGrid").scrollLeft = 0;
   const chips = [];
   if (F.area) chips.push(["area", areaName(F.area)]);
   if (F.diet) chips.push(["diet", dietName(F.diet)]);
@@ -96,8 +70,8 @@ function renderChefs() {
   if (F.budget !== "any") chips.push(["budget", L(BUDGETS.find(b => b.id === F.budget))]);
   $("#activeChips").innerHTML = chips.map(([k, t]) => `<span class="chip green">${t}<button aria-label="Remove" onclick="clearF('${k}')">×</button></span>`).join("") +
     (chips.length ? `<button class="chip" style="cursor:pointer" onclick="clearF('all')">Clear all</button>` : "");
-  $("#chefGrid").innerHTML = list.length ? list.map(chefCard).join("")
-    : `<div class="empty"><h3>No exact match yet</h3><p>Try a wider budget or another diet. Or message us on WhatsApp and we'll hand-match a cook for you within 24 hours.</p>
+  $("#chefGrid").innerHTML = list.length ? list.map(c => chefCard(c, F.dur)).join("")
+    : `<div class="empty" style="min-width:min(560px,86vw)"><h3>No exact match yet</h3><p>Try a wider budget or another diet. Or message us on WhatsApp and we'll hand-match a cook for you within 24 hours.</p>
        <a class="btn btn-primary" target="_blank" rel="noopener" href="${waLink("Hi, I couldn't find a cook for my needs on the site. Can you help me match one?")}" onclick="track('wa_click',{src:'empty'})">WhatsApp for Care</a></div>`;
 }
 
@@ -109,29 +83,6 @@ function clearF(k) {
 function goChefs() { document.getElementById("chefs").scrollIntoView({ behavior: "smooth" }); }
 function quickDiet(d) { F.diet = d; fillFilters(); renderChefs(); goChefs(); track("quick_diet", { d }); }
 function quickTier(t) { F.tier = t; renderChefs(); goChefs(); track("quick_tier", { t }); }
-
-function chefProfile(id) {
-  const c = CHEFS.find(x => x.id === id);
-  const revs = REVIEW_SNIPPETS.slice(parseInt(id.slice(1)) % 2, parseInt(id.slice(1)) % 2 + 3);
-  modal(`
-    <div class="modal-head" style="display:flex;gap:18px;align-items:center">${avatarHTML(c)}
-      <div><span class="eyebrow">${tierName(c.tier)}</span><h2 style="margin-top:4px">${c.name}</h2>
-      <p style="margin:2px 0 0">${areaName(c.area)}${c.sub ? " · " + c.sub : ""} · ${c.years} years · ★ ${c.rating.toFixed(1)} (${c.reviews})</p></div></div>
-    <div class="modal-body">
-      <p>${c.bio}</p>
-      <div class="diet-tags">${c.diets.map(d => `<span>${dietName(d)}</span>`).join("")}</div>
-      <div class="unlocked-info" style="margin-bottom:16px">
-        <div><span>Phone</span><b>${c.phone}</b></div><div><span>Certified by</span><b>${c.institute}</b></div>
-        <div><span>Languages</span><b>${c.languages.join(", ")}</b></div>
-        <div><span>Verification</span><b>${c.badges.map(b => BADGE_INFO[b].en.split(" ")[0]).join(" · ")}</b></div></div>
-      <h3 style="font-size:19px;margin-bottom:8px">Verified client reviews</h3>
-      ${revs.map(r => `<blockquote style="margin:0 0 10px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14.5px">"${r.t}"<br><small style="color:var(--muted)">★★★★★ · ${r.w}</small></blockquote>`).join("")}
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="book.html?chef=${c.id}&dur=${F.dur}">Book with escrow →</a>
-        <span class="results-meta" style="align-self:center">Hourly ${pkr(c.hourly)} · Daily ${pkr(priceFor(c.hourly, "daily"))} · Monthly ${pkr(priceFor(c.hourly, "monthly"))}</span></div>
-    </div>`);
-  track("chef_profile", { id });
-}
 
 function partnerInfo(name) {
   const info = {
@@ -190,6 +141,8 @@ document.addEventListener("DOMContentLoaded", () => {
     track("filter_search", { ...F }); renderChefs(); goChefs();
   };
   $("#fDur").onchange = () => { F.dur = $("#fDur").value; renderChefs(); };
-  document.addEventListener("subchange", renderChefs);
+  const syncSc = wireScroller($("#chefGrid"), $("#scPrev"), $("#scNext"));
+  const rc = renderChefs; renderChefs = () => { rc(); syncSc(); };
+  $("#viewAll").onclick = () => { store.set("chefFilters", { ...F, at: Date.now() }); track("view_all_chefs"); };
   document.addEventListener("langchange", () => { fillFilters(); renderTiers(); renderChefs(); });
 });

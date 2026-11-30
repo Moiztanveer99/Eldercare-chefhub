@@ -7,7 +7,7 @@
 <meta name="description" content="Book background-vetted, institute-certified private diet cooks who prepare diabetic, cardiac, post-surgery and soft/puréed meals fresh in your own Karachi kitchen. Escrow-protected payments.">
 <meta property="og:title" content="Eldercare ChefHub — Clinical meals, cooked fresh at home">
 <meta property="og:description" content="Vetted diet cooks for elderly parents, post-op recovery and chronic care across DHA, Clifton, PECHS, Gulshan and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 22 24 7l18 15' stroke='%231d4431' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 38s-9-5-9-11a4.6 4.6 0 0 1 9-2.4 4.6 4.6 0 0 1 9 2.4c0 6-9 11-9 11Z' fill='%23b9802a'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
       <p class="tag" data-i18n="hero.tag">Find the right cook. For every need.</p>
       <p class="sub" data-i18n="hero.sub">Background-vetted, institute-certified diet cooks for elderly parents, post-surgery recovery and chronic-care diets. No boxed deliveries.</p>
       <div class="hero-ctas">
-        <a href="#chefs" class="btn btn-primary" onclick="track('cta_choose_chef')"><span data-i18n="hero.cta">Choose a Chef</span> →</a>
+        <a href="chefs.html" class="btn btn-primary" onclick="track('cta_choose_chef')"><span data-i18n="hero.cta">Choose a Chef</span> →</a>
         <a id="heroWa" class="btn btn-ghost" target="_blank" rel="noopener" onclick="track('wa_click',{src:'hero'})"><span class="wa-ico" style="display:inline-flex;width:18px"></span><span data-i18n="hero.wa">Chat on WhatsApp</span></a>
       </div>
     </div>
@@ -113,14 +113,15 @@
   <div class="sec-head">
     <div><span class="eyebrow" id="chefsEyebrow">Featured this week</span>
       <h2 id="chefsTitle" data-i18n="chefs.title" style="margin-top:6px">This Week's Top 10 Verified Chefs</h2>
-      <p class="lead" id="chefsLead">Preview cards are free. Full names, contact details, verified reviews and booking unlock with a zone subscription.</p></div>
+      <p class="lead" id="chefsLead">The highest-rated verified cooks this week. Swipe to browse, open a profile, or book with escrow protection.</p></div>
     <div class="chef-toolbar" id="activeChips"></div>
   </div>
-  <div class="chef-grid" id="chefGrid"></div>
-  <div class="gate-banner">
-    <div><h3>Unlock full profiles of 7–10 vetted chefs in your zone</h3>
-      <p>Names, phone numbers, credentials, verified reviews and escrow booking, from PKR 1,500.</p></div>
-    <button class="btn btn-light" onclick="openSubscribe(document.getElementById('fArea').value||'dha')">Unlock Full Profiles →</button>
+  <div class="scroller-wrap">
+    <div class="chef-scroller" id="chefGrid" tabindex="0" aria-label="Chef profiles, scroll horizontally"></div>
+  </div>
+  <div class="scroller-foot">
+    <div class="sc-nav"><button class="sc-btn" id="scPrev" aria-label="Previous chefs">‹</button><button class="sc-btn" id="scNext" aria-label="Next chefs">›</button></div>
+    <a class="btn btn-ghost" id="viewAll" href="chefs.html">Browse all chefs →</a>
   </div>
 </div></section>
 
@@ -178,7 +179,7 @@
   <div class="how-row">
     <div class="how-step"><div class="n">01</div><h3>Care need &amp; area</h3><p>Choose the medical diet, specialist tier and your Karachi neighbourhood.</p></div>
     <div class="how-step"><div class="n">02</div><h3>Schedule &amp; duration</h3><p>Hourly, daily, weekly or monthly, with your preferred start date and time slot.</p></div>
-    <div class="how-step"><div class="n">03</div><h3>Choose your chef</h3><p>Compare 7–10 matched, vetted chefs. A zone subscription unlocks full profiles.</p></div>
+    <div class="how-step"><div class="n">03</div><h3>Choose your chef</h3><p>Compare 7–10 matched, vetted chefs with full profiles, credentials and verified reviews.</p></div>
     <div class="how-step"><div class="n">04</div><h3>Escrow checkout</h3><p>A transparent PKR breakdown. Funds are released only after you confirm.</p></div>
   </div>
 </div></section>

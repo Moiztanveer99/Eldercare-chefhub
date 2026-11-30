@@ -9,7 +9,7 @@ const CONFIG = {
   // Replace with the real support line before the judging demo.
   whatsapp: "923000000000",
   domain: "eldercarechefhub.pk",
-  // B2C profile-access subscription (unlocks 7–10 chefs in one zone)
+  // B2C access plans (kept for the business model; not shown as a gate on the site)
   plans: [
     { id: "week",  name: "7-Day Zone Pass",   nameUr: "7 دن کا زون پاس",   price: 1500, days: 7 },
     { id: "month", name: "30-Day Zone Pass",  nameUr: "30 دن کا زون پاس",  price: 3500, days: 30, popular: true },
@@ -154,7 +154,8 @@ const I18N = {
     "nav.how": "طریقۂ کار",
     "nav.vetting": "تصدیق",
     "nav.forchefs": "شیفس کے لیے",
-    "nav.subscribe": "سبسکرائب / سائن اِن",
+    "nav.book": "شیف بُک کریں",
+    "chefsPage.title": "کراچی بھر کے تصدیق شدہ طبی غذا کے ماہر کُک",
     "hero.eyebrow": "کراچی کا پہلا کلینیکل ہوم شیف پلیٹ فارم",
     "hero.title": "طبی غذا، آپ کے اپنے کچن میں تازہ تیار",
     "hero.tag": "ہر ضرورت کے لیے صحیح کُک۔",
