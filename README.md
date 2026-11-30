@@ -5,13 +5,15 @@ A static HTML/CSS/JS site. It needs no backend or database. Open `index.html` in
 ## Files
 | Path | Purpose |
 |---|---|
-| `index.html` | Homepage: hero, filter bar, features, institute ad strip, about, who we serve, 3 tiers, horizontal Top 10 chef scroller, dietitian ad strip, vetting & escrow, how it works, For Chefs (registration, vetting fee, Top 10 auction, portfolio unlock), footer |
+| `index.html` | Homepage: hero, filter bar, features, institute ad strip, about, who we serve, 3 tiers, horizontal Top 10 chef scroller, dietitian ad strip, vetting & escrow, how it works, chef signup form (links to the For Chefs page), footer |
 | `chefs.html` | Our Chefs page: full roster with search, area/diet/tier/budget filters, tier tabs, sorting and profile pop-ups (link straight to one with `chefs.html#c12`) |
+| `for-chefs.html` | For Chefs page: chef journey, fees, live Top 10 weekly auction (countdown, leaderboard, bid form), review portfolio preview & unlock, earnings calculator, FAQs |
 | `book.html` | 4-step booking: care need & area, then schedule & duration, then chef selection, then escrow checkout and a simulated escrow release |
 | `css/style.css` | All styling, including Urdu RTL and mobile breakpoints |
 | `js/data.js` | **Edit here**: WhatsApp number, subscription prices, escrow %, chef fees, areas, diets, tiers, simulated chef roster, Urdu strings |
 | `js/common.js` | Logo, header, footer, EN/اردو toggle, shared chef card & profile pop-up, click tracking |
 | `js/home.js` | Homepage filtering, chef cards, profiles, chef application |
+| `js/forchefs.js` | For Chefs page: fees, auction, portfolio, earnings |
 | `js/chefs.js` | Our Chefs page filtering and sorting |
 | `assets/logo.svg`, `assets/favicon.svg` | Logo (full lockup) and browser-tab icon |
 | `js/book.js` | Booking flow and escrow simulation |

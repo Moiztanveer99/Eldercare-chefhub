@@ -98,15 +98,6 @@ function partnerInfo(name) {
 }
 
 function renderChefSide() {
-  $("#chefPricing").innerHTML = [
-    ["Verification vetting fee", "One-time. Covers CNIC, police and certificate checks and your Verified Trust Badge.", pkr(CONFIG.vettingFee), "one-time"],
-    ['"Top 10" weekly visibility', "Optional weekly bid for a highlighted homepage spot and faster bookings.", "from " + pkr(CONFIG.top10StartBid), "per week"],
-    ["Review portfolio unlock", "Show your verified star ratings and testimonials to every visitor.", pkr(CONFIG.portfolioUnlock), "per month"]
-  ].map(([t, d, a, u]) => `<div class="price-item"><div><b>${t}</b><p>${d}</p></div><div class="amt">${a}<small>${u}</small></div></div>`).join("");
-  const top = CHEFS.filter(c => c.top10).slice(0, 5);
-  $("#auctionTable").innerHTML = top.map((c, i) =>
-    `<tr><td>#${i + 1} · ${c.name.split(" ")[0]} ${c.name.split(" ")[1][0]}. — ${areaName(c.area)}</td><td>${pkr(CONFIG.top10StartBid + (5 - i) * 450)}</td></tr>`).join("") +
-    `<tr><td colspan="2" style="border:0;padding-top:8px;font-weight:500">Bidding closes Sunday 11:59 pm. Minimum bid ${pkr(CONFIG.top10StartBid)}.</td></tr>`;
   $("#vetFee").textContent = pkr(CONFIG.vettingFee);
   fillSelect($("#cfArea"), AREAS, null, "dha");
   fillSelect($("#cfTier"), TIERS, null, "ctc");

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Chefs — Eldercare ChefHub</title>
+<meta name="description" content="Join Eldercare ChefHub as a verified therapeutic cook in Karachi. See the vetting fee, Top 10 weekly visibility bidding, review portfolio and earnings.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <!-- Hero -->
+  <section class="chefs-hero fc-hero"><div class="wrap fc-hero-grid">
+    <div>
+      <span class="eyebrow">For chefs</span>
+      <h1 data-i18n="forchefsPage.title">Grow your therapeutic cooking career</h1>
+      <p class="lead">Get verified once and cook for Karachi families who need diet-trained cooks for elderly parents, post-surgery recovery and chronic care. You're paid safely through escrow.</p>
+      <div class="hero-ctas" style="justify-content:flex-start">
+        <a class="btn btn-brass" href="index.html#for-chefs" onclick="track('cta_chef_apply',{src:'fc_hero'})">Apply for a Trust Badge →</a>
+        <a class="btn btn-ghost" href="#auction">Bid for the Top 10</a>
+      </div>
+    </div>
+    <div class="fc-stats" id="fcStats"></div>
+  </div></section>
+
+  <!-- Journey -->
+  <section><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">How it works for chefs</span><h2 style="margin-top:6px">From application to your first booking</h2></div></div>
+    <div class="how-row">
+      <div class="how-step"><div class="n">01</div><h3>Apply &amp; pay the vetting fee</h3><p>Submit your CNIC, police certificate and cooking certificate with the one-time vetting fee.</p></div>
+      <div class="how-step"><div class="n">02</div><h3>Pass 4-step verification</h3><p>Identity, background, credential and a hygiene &amp; practical audit. That earns your Verified Trust Badge.</p></div>
+      <div class="how-step"><div class="n">03</div><h3>Get booked &amp; paid</h3><p>Families book you hourly to monthly. Escrow secures the payment and releases it after each confirmed visit.</p></div>
+      <div class="how-step"><div class="n">04</div><h3>Stand out</h3><p>Bid for a Top 10 homepage spot each week and unlock your review portfolio to win more families.</p></div>
+    </div>
+  </div></section>
+
+  <!-- Fees -->
+  <section class="how" id="fees"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Fees</span><h2 style="margin-top:6px">Simple, upfront chef fees</h2>
+      <p class="lead">One required fee to get verified. Everything else is optional and only for chefs who want more visibility.</p></div></div>
+    <div class="fee-grid" id="feeGrid"></div>
+  </div></section>
+
+  <!-- Auction -->
+  <section id="auction"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Top 10 weekly visibility auction</span><h2 style="margin-top:6px">Bid for a featured homepage spot</h2>
+      <p class="lead">The 10 highest bids each week get the ★ Top 10 badge and a place in the homepage chef scroller from Monday to Sunday.</p></div>
+      <div class="countdown" id="countdown" aria-live="polite"></div></div>
+    <div class="auction-grid">
+      <div class="board">
+        <div class="board-head"><b>Leaderboard · <span id="weekNo"></span></b><span class="results-meta">Current week's leading bids</span></div>
+        <table class="board-table"><thead><tr><th>#</th><th>Chef</th><th>Zone</th><th class="num">Bid / week</th></tr></thead><tbody id="board"></tbody></table>
+      </div>
+      <form class="form-card bid-card" id="bidForm">
+        <h3>Place your bid</h3>
+        <p class="results-meta" style="margin:0">You need a Verified Trust Badge to bid. You only pay if you finish in the Top 10.</p>
+        <div class="form-grid">
+          <div class="fld full"><label for="bName">Your name (as on your badge)</label><input id="bName" required placeholder="e.g. Ayesha Khan"></div>
+          <div class="fld"><label for="bId">Chef ID</label><input id="bId" required placeholder="ECH-12345" pattern="[Ee][Cc][Hh]-?[0-9]{4,6}"></div>
+          <div class="fld"><label for="bZone">Your zone</label><select id="bZone"></select></div>
+          <div class="fld full"><label for="bAmt">Weekly bid (PKR)</label><input id="bAmt" type="number" required step="50">
+            <small class="results-meta" id="bHint"></small></div>
+          <div class="full"><button class="btn btn-brass btn-block" type="submit">Place bid</button>
+            <div class="err" id="bErr"></div>
+            <div class="demo-note">Demo mode: bids are saved only in this browser.</div></div>
+        </div>
+      </form>
+    </div>
+    <ul class="rules">
+      <li>Bidding closes every Sunday at 11:59 pm; the new Top 10 goes live Monday morning.</li>
+      <li>Minimum bid is <b id="minBid"></b>. Raise your bid any time before close.</li>
+      <li>Your bid is charged only if you finish in the Top 10. Ties go to the higher-rated chef.</li>
+      <li>Top 10 chefs must keep a rating of 4.3★ or above to stay featured.</li>
+    </ul>
+  </div></section>
+
+  <!-- Portfolio -->
+  <section class="how" id="portfolio"><div class="wrap">
+    <div class="portfolio-grid">
+      <div>
+        <span class="eyebrow">Review portfolio unlock</span>
+        <h2 style="margin-top:6px">Let your reviews sell for you</h2>
+        <p class="lead">Show families your verified star ratings, rating breakdown and written testimonials on your profile. Chefs with an open portfolio are easier for families to trust and book.</p>
+        <ul class="perk-list">
+          <li><b>Verified reviews only</b><span>Only families who booked and paid through escrow can leave a review.</span></li>
+          <li><b>Rating breakdown</b><span>Families see your full 5★ to 1★ spread, not just an average.</span></li>
+          <li><b>Pinned testimonial</b><span>Choose one review to feature at the top of your profile.</span></li>
+        </ul>
+        <button class="btn btn-primary" id="unlockPortfolio" style="margin-top:8px"></button>
+      </div>
+      <div class="portfolio-preview" id="portfolioPreview"></div>
+    </div>
+  </div></section>
+
+  <!-- Earnings -->
+  <section id="earnings"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Earnings estimate</span><h2 style="margin-top:6px">What could you earn?</h2>
+      <p class="lead">A rough monthly estimate before any costs. Families pay the escrow fee, not you.</p></div></div>
+    <div class="calc">
+      <div class="calc-inputs">
+        <div class="fld"><label for="eTier">Your tier</label><select id="eTier"></select></div>
+        <div class="fld"><label for="eRate">Hourly rate: <b id="eRateV"></b></label><input id="eRate" type="range" min="1000" max="4000" step="50"></div>
+        <div class="fld"><label for="eHrs">Hours per visit: <b id="eHrsV"></b></label><input id="eHrs" type="range" min="2" max="8" step="1" value="4"></div>
+        <div class="fld"><label for="eDays">Visits per month: <b id="eDaysV"></b></label><input id="eDays" type="range" min="4" max="26" step="1" value="20"></div>
+      </div>
+      <div class="calc-out">
+        <span>Estimated monthly earnings</span>
+        <b id="eOut"></b>
+        <small id="eNote"></small>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="how"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Questions</span><h2 style="margin-top:6px">Chef FAQs</h2></div></div>
+    <div class="faq">
+      <details><summary>Which certificates are accepted?</summary><p>Therapeutic or professional cookery certificates from recognised institutes such as NAVTTC, COTHM, KICA and PCTI. We confirm every certificate directly with the institute.</p></details>
+      <details><summary>Is the vetting fee refundable?</summary><p>The fee pays for verification checks, so it isn't refunded if a check fails. If we can't finish your verification for reasons on our side, we refund it in full.</p></details>
+      <details><summary>When do I get paid?</summary><p>Escrow releases your payment once the family confirms the visit, usually within 24 hours. Monthly bookings are released week by week.</p></details>
+      <details><summary>Who buys the groceries?</summary><p>The family buys groceries, or pays you back at cost against receipts. Your rate covers your cooking time and skill only.</p></details>
+      <details><summary>Can I bid for the Top 10 every week?</summary><p>Yes. Bidding resets every Sunday at 11:59 pm, and you can bid as many weeks as you like.</p></details>
+    </div>
+    <div class="cta-band">
+      <div><h3>Ready to get verified?</h3><p>The application takes about 5 minutes. Our team reviews documents within 3–5 working days.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-light" href="index.html#for-chefs" onclick="track('cta_chef_apply',{src:'fc_band'})">Apply now →</a>
+        <a class="btn" id="fcWa" style="background:#1f9d55;color:#fff" target="_blank" rel="noopener" onclick="track('wa_click',{src:'forchefs'})">Ask on WhatsApp</a></div>
+    </div>
+  </div></section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/forchefs.js"></script>
+</body>
+</html>

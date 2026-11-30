@@ -82,7 +82,7 @@ function toast(msg) {
 function renderHeader(active) {
   const links = [
     ["chefs", "Our Chefs", "chefs.html"], ["how", "How It Works", "index.html#how"],
-    ["vetting", "Vetting", "index.html#vetting"], ["forchefs", "For Chefs", "index.html#for-chefs"]
+    ["vetting", "Vetting", "index.html#vetting"], ["forchefs", "For Chefs", "for-chefs.html"]
   ];
   $("#site-header").innerHTML = `
   <header class="site-header"><div class="wrap nav">
@@ -115,7 +115,7 @@ function renderFooter() {
       <div><h4>Platform</h4>
         <a href="chefs.html">Our Chefs</a><a href="book.html">Book a Chef</a><a href="index.html#how">How It Works</a><a href="index.html#vetting">Vetting &amp; Safety</a><a href="index.html#dietitians">Dietitian Support</a></div>
       <div><h4>For Partners</h4>
-        <a href="index.html#for-chefs">Apply as a Chef</a><a href="index.html#for-chefs">Top 10 Weekly Auction</a><a href="mailto:partners@${CONFIG.domain}?subject=Partner%20ad%20slot">Advertise (Institutes &amp; Dietitians)</a>
+        <a href="index.html#for-chefs">Apply as a Chef</a><a href="for-chefs.html">Fees &amp; Benefits</a><a href="for-chefs.html#auction">Top 10 Weekly Auction</a><a href="for-chefs.html#portfolio">Review Portfolio</a><a href="mailto:partners@${CONFIG.domain}?subject=Partner%20ad%20slot">Advertise (Institutes &amp; Dietitians)</a>
         <h4 style="margin-top:20px">Legal</h4>
         <a href="#" onclick="policy('escrow');return false">Escrow Payment Policy</a><a href="#" onclick="policy('terms');return false">Terms of Service</a><a href="#" onclick="policy('privacy');return false">Privacy Policy</a></div>
       <div><h4>Karachi Coverage</h4>
