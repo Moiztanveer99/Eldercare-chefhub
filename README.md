@@ -15,12 +15,13 @@ A static HTML/CSS/JS site. It needs no backend or database. Open `index.html` in
 | `js/home.js` | Homepage filtering, chef cards, profiles, chef application |
 | `js/forchefs.js` | For Chefs page: fees, auction, portfolio, earnings |
 | `js/chefs.js` | Our Chefs page filtering and sorting |
-| `assets/logo.svg`, `assets/favicon.svg` | Logo (full lockup) and browser-tab icon |
+| `assets/logo-header.png`, `assets/logo-full.png` | Final logo: horizontal (header/footer) and full stacked version with tagline |
+| `assets/favicon.png`, `assets/apple-touch-icon.png`, `assets/og-image.jpg` | Browser-tab icon, phone home-screen icon, link-preview image |
 | `js/book.js` | Booking flow and escrow simulation |
 | `assets/img/` | Placeholder photos cropped from the layout mockup. Replace with real photos using the same file names |
 
 ## Before the demo
-1. Set `CONFIG.whatsapp` in `js/data.js` to the real support number (digits only, e.g. `923001234567`).
+1. WhatsApp support is set to 0314 6552596 (`CONFIG.whatsapp` in `js/data.js`).
 2. Swap the placeholder images in `assets/img/` for higher-resolution photos.
 3. **Click-through data:** every CTA, WhatsApp, ad and booking click is pushed to `window.dataLayer`. Paste a Google Tag Manager / GA4 snippet into the `<head>` of both pages to collect live data from `eldercarechefhub.pk`. To see local counts in the current browser, add `?stats` to the URL.
 

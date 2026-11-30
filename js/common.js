@@ -3,19 +3,7 @@
    chef cards & profiles, click tracking). Loaded on every page.
    ============================================================ */
 
-/* Brand mark: chef's toque with a care heart on the band, in a rounded badge */
-function logoSVG(bg = "#1d4431", hat = "#fffcf6", heart = "#c9933a") {
-  return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <rect x="1" y="1" width="46" height="46" rx="14" fill="${bg}"/>
-    <path d="M13.5 24.5a6.5 6.5 0 0 1 4.2-11.4 7.6 7.6 0 0 1 12.6 0 6.5 6.5 0 0 1 4.2 11.4V34a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="${hat}"/>
-    <path d="M15.5 29.5h17" stroke="${bg}" stroke-width="1.6" stroke-linecap="round" opacity=".18"/>
-    <path d="M24 33.2s-4.6-2.7-4.6-5.8a2.5 2.5 0 0 1 4.6-1.4 2.5 2.5 0 0 1 4.6 1.4c0 3.1-4.6 5.8-4.6 5.8z" fill="${heart}"/>
-    <circle cx="37.5" cy="10.5" r="2.2" fill="${heart}"/>
-  </svg>`;
-}
-
 const ICON = {
-  logo: logoSVG(),
   hat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h12v3H6z"/><path d="M6 17V13a4 4 0 1 1 2.4-7.2A4 4 0 0 1 15.6 5.8 4 4 0 1 1 18 13v4"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>`,
   cloche: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10.5 6h3"/></svg>`,
@@ -29,7 +17,7 @@ const ICON = {
   wa: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
   arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
-  menu: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#1d4431" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`
+  menu: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2f4c35" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`
 };
 
 const BADGE_INFO = {
@@ -57,7 +45,7 @@ const areaName = id => { const a = AREAS.find(x => x.id === id); return a ? L(a)
 const dietName = id => { const a = DIETS.find(x => x.id === id); return a ? L(a) : id; };
 const tierName = id => { const a = TIERS.find(x => x.id === id); return a ? L(a) : id; };
 const durUnit = id => { const d = DURATIONS.find(x => x.id === id) || DURATIONS[0]; return state.lang === "ur" ? d.unitUr : d.unit; };
-const AV_COLORS = ["#1d4431", "#2c5c43", "#8a5a1c", "#4d6b5a", "#6b4a3a", "#355c6b"];
+const AV_COLORS = ["#2f4c35", "#2c5c43", "#8a5a1c", "#4d6b5a", "#6b4a3a", "#355c6b"];
 const avColor = c => AV_COLORS[parseInt(c.id.slice(1)) % AV_COLORS.length];
 function waLink(msg) { return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; }
 
@@ -86,8 +74,7 @@ function renderHeader(active) {
   ];
   $("#site-header").innerHTML = `
   <header class="site-header"><div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="Eldercare ChefHub home">${ICON.logo}
-      <div class="brand-name">Eldercare<span>ChefHub</span><small>Clinical home chefs</small></div></a>
+    <a class="brand" href="index.html" aria-label="Eldercare ChefHub home"><img src="assets/logo-header.png" alt="Eldercare ChefHub" width="196" height="56"></a>
     <nav class="nav-links" id="navLinks">
       ${links.map(([k, t, h]) => `<a href="${h}" data-i18n="nav.${k}" class="${active === k ? "active" : ""}">${t}</a>`).join("")}
     </nav>
@@ -108,7 +95,7 @@ function renderFooter() {
   <footer><div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" style="margin-bottom:14px">${logoSVG("#fffcf6", "#1d4431", "#c9933a")}<div class="brand-name">Eldercare<span>ChefHub</span></div></a>
+        <a class="brand brand-tile" href="index.html" aria-label="Eldercare ChefHub home"><img src="assets/logo-header.png" alt="Eldercare ChefHub" width="182" height="52"></a>
         <p data-i18n="footer.tag" style="margin:0 0 16px">Clinical diets. Your own kitchen. Complete trust.</p>
         <a href="${waLink("Hi Eldercare ChefHub, I need a diet cook for my family.")}" target="_blank" rel="noopener" onclick="track('wa_click',{src:'footer'})" class="btn btn-sm" style="background:#1f9d55;color:#fff;display:inline-flex">${ICON.wa.replace("<svg", '<svg width="18" height="18"')} WhatsApp Support</a>
       </div>

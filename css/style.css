@@ -7,11 +7,11 @@
   --paper: #fffcf6;
   --sand: #ece3d1;
   --line: #e2d7c2;
-  --green: #1d4431;
-  --green-2: #2c5c43;
-  --green-soft: #e3ece4;
-  --brass: #b9802a;
-  --brass-soft: #f4e6cc;
+  --green: #2f4c35;
+  --green-2: #38543d;
+  --green-soft: #e4ebe2;
+  --brass: #b07d4c;
+  --brass-soft: #f3e4d1;
   --ink: #1f2a24;
   --muted: #5f6a63;
   --danger: #a8412f;
@@ -55,11 +55,11 @@ section { padding: 84px 0; }
 }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--green); color: #fff; }
-.btn-primary:hover { background: var(--green-2); box-shadow: 0 6px 18px rgba(29,68,49,.25); }
+.btn-primary:hover { background: var(--green-2); box-shadow: 0 6px 18px rgba(47,76,53,.25); }
 .btn-ghost { border-color: var(--green); color: var(--green); background: transparent; }
 .btn-ghost:hover { background: var(--green); color: #fff; }
 .btn-brass { background: var(--brass); color: #fff; }
-.btn-brass:hover { background: #a36f20; }
+.btn-brass:hover { background: #966638; }
 .btn-light { background: #fff; color: var(--green); }
 .btn-sm { padding: 8px 16px; font-size: 14px; }
 .btn-block { width: 100%; }
@@ -73,7 +73,9 @@ section { padding: 84px 0; }
 }
 .nav { display: flex; align-items: center; gap: 28px; height: 74px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand svg { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 3px 6px rgba(29,68,49,.18)); }
+.brand img { height: 56px; width: auto; display: block; }
+.brand-tile { display: inline-flex; background: var(--cream); border-radius: 16px; padding: 10px 14px; margin-bottom: 16px; }
+.brand-tile img { height: 52px; }
 .brand-name { font-family: var(--serif); font-size: 23px; line-height: .95; color: var(--green); }
 .brand-name span { color: var(--brass); display: block; }
 .brand-name small { display: block; font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
@@ -112,7 +114,7 @@ footer .brand-name small { color: #8fa597; }
 .filter-field label { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--brass); }
 .filter-field select {
   border: 0; background: transparent; padding: 4px 0; font-weight: 600; font-size: 15.5px; cursor: pointer; outline: none;
-  appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231d4431' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");
+  appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232f4c35' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 2px center; padding-right: 20px; width: 100%; text-overflow: ellipsis;
 }
 .filter-bar .btn { border-radius: 16px; padding: 0 28px; font-size: 16px; }
@@ -400,7 +402,7 @@ blockquote.review.pinned { border: 2px solid var(--brass); position: relative; p
 .auction td:last-child { text-align: right; font-weight: 700; }
 
 /* ---------- Footer ---------- */
-footer { background: #132e21; color: #b8c8bc; padding: 64px 0 26px; font-size: 14.5px; }
+footer { background: #1f3524; color: #b8c8bc; padding: 64px 0 26px; font-size: 14.5px; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; }
 footer h4 { color: #fff; font-family: var(--serif); font-weight: 400; font-size: 19px; margin: 0 0 14px; }
 footer a { color: #b8c8bc; text-decoration: none; display: block; margin-bottom: 8px; }
@@ -416,7 +418,7 @@ footer .brand-name { color: #fff; }
 .wa-float svg { width: 24px; height: 24px; }
 
 /* ---------- Modal ---------- */
-.modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(19,46,33,.55); backdrop-filter: blur(4px); }
+.modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(31,53,36,.55); backdrop-filter: blur(4px); }
 .modal.open { display: flex; animation: fade .2s; }
 .modal-box { background: var(--paper); border-radius: 26px; width: min(760px, 100%); max-height: 92vh; overflow: auto; box-shadow: var(--shadow-lg); position: relative; animation: rise .25s; }
 .modal-head { padding: 30px 34px 10px; }

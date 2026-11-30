@@ -5,9 +5,8 @@
    ============================================================ */
 
 const CONFIG = {
-  // WhatsApp number in international format, digits only (no +, no spaces).
-  // Replace with the real support line before the judging demo.
-  whatsapp: "923000000000",
+  // WhatsApp support line in international format, digits only (0314 6552596)
+  whatsapp: "923146552596",
   domain: "eldercarechefhub.pk",
   // B2C access plans (kept for the business model; not shown as a gate on the site)
   plans: [
